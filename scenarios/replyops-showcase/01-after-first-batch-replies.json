@@ -1,0 +1,54 @@
+{
+  "id": "replyops-showcase-01",
+  "name": "ReplyOps showcase - replies after first batch",
+  "source": "replyops-showcase",
+  "timestamp": "2026-05-04T12:00:00.000Z",
+  "replies": [
+    {
+      "id": "showcase-reply-01",
+      "leadId": "showcase-lead-01",
+      "email": "anita@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Brzmi ciekawie. Możesz podesłać więcej szczegółów i przykład procesu?",
+      "sentiment": "positive",
+      "receivedAt": "2026-05-04T09:05:00.000Z"
+    },
+    {
+      "id": "showcase-reply-02",
+      "leadId": "showcase-lead-02",
+      "email": "bartosz@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Chętnie zobaczę szczegóły. Najbardziej interesuje mnie praca przez agenta.",
+      "sentiment": "positive",
+      "receivedAt": "2026-05-04T09:50:00.000Z"
+    },
+    {
+      "id": "showcase-reply-03",
+      "leadId": "showcase-lead-03",
+      "email": "celina@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Podeślij proszę krótki opis i możliwe terminy rozmowy.",
+      "sentiment": "positive",
+      "receivedAt": "2026-05-04T10:15:00.000Z"
+    },
+    {
+      "id": "showcase-reply-04",
+      "leadId": "showcase-lead-04",
+      "email": "dawid@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Dzięki, ale teraz nie szukamy takiego rozwiązania.",
+      "sentiment": "negative",
+      "receivedAt": "2026-05-04T11:20:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "showcase-activity-01",
+      "leadId": "showcase-lead-05",
+      "type": "no_reply_marker",
+      "summary": "No reply after the first contact batch.",
+      "occurredAt": "2026-05-04T12:00:00.000Z",
+      "metadata": { "batch": "first-contact-five" }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReplyOps Studio"
+  short_description: "Operate cold-email replies from AI chat"
+  default_prompt: "Use $replyops to check new replies and prepare approved follow-ups in ReplyOps Studio."

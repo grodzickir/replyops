@@ -1,0 +1,43 @@
+{
+  "id": "replyops-showcase-00",
+  "name": "ReplyOps showcase - fresh leads",
+  "source": "replyops-showcase",
+  "timestamp": "2026-05-01T09:00:00.000Z",
+  "settings": {
+    "staleLeadDays": 3
+  },
+  "templates": [
+    {
+      "category": "first_contact",
+      "name": "First contact",
+      "subject": "Czy warto sprawdzić ReplyOps?",
+      "body": "Cześć, widzę przestrzeń na spokojniejsze ogarnianie odpowiedzi z cold maili. ReplyOps zbiera świeże leady, podpowiada kolejny krok i pilnuje, żeby nic nie wyszło bez akceptacji."
+    },
+    {
+      "category": "followup_interested",
+      "name": "Follow-up interested",
+      "subject": "Szczegóły i kolejny krok",
+      "body": "Dzięki za odpowiedź. ReplyOps porządkuje odpowiedzi, proponuje następny krok i pomaga szybko przejść od zainteresowania do krótkiej rozmowy. Pasuje Ci 15 minut w tym tygodniu?"
+    },
+    {
+      "category": "thanks_negative",
+      "name": "Thanks negative",
+      "subject": "Dziękuję za odpowiedź",
+      "body": "Dzięki za jasną odpowiedź. Zamykam temat po swojej stronie i nie będę wracać z kolejnymi wiadomościami."
+    }
+  ],
+  "leads": [
+    { "id": "showcase-lead-01", "email": "anita@example.com", "name": "Anita Mazur", "company": "Northstar Studio", "status": "fresh" },
+    { "id": "showcase-lead-02", "email": "bartosz@example.com", "name": "Bartosz Lewandowski", "company": "GrowthWorks", "status": "fresh" },
+    { "id": "showcase-lead-03", "email": "celina@example.com", "name": "Celina Wójcik", "company": "SignalOps", "status": "fresh" },
+    { "id": "showcase-lead-04", "email": "dawid@example.com", "name": "Dawid Zieliński", "company": "OutboundLab", "status": "fresh" },
+    { "id": "showcase-lead-05", "email": "ewa@example.com", "name": "Ewa Kaczmarek", "company": "Blue River", "status": "fresh" },
+    { "id": "showcase-lead-06", "email": "filip@example.com", "name": "Filip Sokołowski", "company": "SalesPilot", "status": "fresh" },
+    { "id": "showcase-lead-07", "email": "gabriela@example.com", "name": "Gabriela Nowicka", "company": "MarketLoop", "status": "fresh" },
+    { "id": "showcase-lead-08", "email": "hubert@example.com", "name": "Hubert Król", "company": "Stackline", "status": "fresh" },
+    { "id": "showcase-lead-09", "email": "irena@example.com", "name": "Irena Pawlak", "company": "InboxCraft", "status": "fresh" },
+    { "id": "showcase-lead-10", "email": "jan@example.com", "name": "Jan Lis", "company": "PilotDesk", "status": "fresh" },
+    { "id": "showcase-lead-11", "email": "karolina@example.com", "name": "Karolina Baran", "company": "Leadwise", "status": "fresh" },
+    { "id": "showcase-lead-12", "email": "lukasz@example.com", "name": "Łukasz Cichy", "company": "OpsForge", "status": "fresh" }
+  ]
+}

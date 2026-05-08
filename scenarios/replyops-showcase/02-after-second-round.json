@@ -1,0 +1,54 @@
+{
+  "id": "replyops-showcase-02",
+  "name": "ReplyOps showcase - second round replies",
+  "source": "replyops-showcase",
+  "timestamp": "2026-05-08T10:00:00.000Z",
+  "replies": [
+    {
+      "id": "showcase-reply-06",
+      "leadId": "showcase-lead-06",
+      "email": "filip@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Tak, umówmy krótką rozmowę. Wtorek rano pasuje.",
+      "sentiment": "positive",
+      "receivedAt": "2026-05-08T08:10:00.000Z"
+    },
+    {
+      "id": "showcase-reply-07",
+      "leadId": "showcase-lead-07",
+      "email": "gabriela@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Wyślij proszę zakres wdrożenia i orientacyjny koszt.",
+      "sentiment": "neutral",
+      "receivedAt": "2026-05-08T08:45:00.000Z"
+    },
+    {
+      "id": "showcase-reply-08",
+      "leadId": "showcase-lead-08",
+      "email": "hubert@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Nie jesteśmy zainteresowani, proszę nie kontynuować.",
+      "sentiment": "negative",
+      "receivedAt": "2026-05-08T09:05:00.000Z"
+    },
+    {
+      "id": "showcase-reply-09",
+      "leadId": "showcase-lead-09",
+      "email": "irena@example.com",
+      "subject": "Re: Czy warto sprawdzić ReplyOps?",
+      "body": "Możemy porozmawiać, jeśli pokażesz konkretny case.",
+      "sentiment": "positive",
+      "receivedAt": "2026-05-08T09:40:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "showcase-activity-06",
+      "leadId": "showcase-lead-06",
+      "type": "meeting_intent",
+      "summary": "Interested in booking a Tuesday morning meeting.",
+      "occurredAt": "2026-05-08T08:15:00.000Z",
+      "metadata": { "suggestedOutcome": "book_meeting" }
+    }
+  ]
+}
