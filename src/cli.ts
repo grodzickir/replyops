@@ -137,7 +137,23 @@ async function initCommand(argv: string[]): Promise<number> {
   await saveReplyOpsConfig(config);
   console.log(`ReplyOps initialized with ${source} as source of truth.`);
   console.log(`Config: ${resolveConfigPath()}`);
+  printInitNextSteps(source);
   return 0;
+}
+
+function printInitNextSteps(source: KnownSourceOfTruth): void {
+  console.log("Next steps:");
+  console.log("- Run replyops db init before local review or sending work.");
+
+  if (source === "sqlite") {
+    console.log("- Use sample sync or scenario fixtures for a local demo without external services.");
+  } else {
+    console.log("- Configure Airtable credentials outside git before syncing real source data.");
+  }
+
+  console.log("- Real email delivery stays disabled until n8n is configured.");
+  console.log("- To enable n8n, follow docs/replyops-studio/n8n-send-webhook.md and keep the webhook URL outside git.");
+  console.log("- Agents should run replyops doctor first; if dependencies are missing, ask before running npm install.");
 }
 
 async function statusCommand(argv: string[] = []): Promise<number> {

@@ -128,7 +128,7 @@ Non-2xx responses are treated as failed sends. ReplyOps should not record the me
 10. If the webhook uses auth, store the full Authorization header outside git:
     - `REPLYOPS_N8N_AUTH_HEADER=<header-value>`
 11. Run local ReplyOps verification with mock sends first:
-    - `scripts/verify_phase_3.sh`
+    - `npm run verify -- review-send`
 12. Run a direct n8n dry run against the test or production webhook.
 13. Only after explicit user approval, run a real ReplyOps send without `--mock`.
 

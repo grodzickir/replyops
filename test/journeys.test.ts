@@ -32,7 +32,9 @@ describe("ReplyOps mocked journeys", () => {
     const env = await createJourneyEnv("init-sqlite-primary");
 
     await withReplyOpsEnv(env, async () => {
-      expect(await run(["init", "--source", "sqlite", "--yes"])).toBe(0);
+      const output = await captureConsole(async () => {
+        expect(await run(["init", "--source", "sqlite", "--yes"])).toBe(0);
+      });
 
       const config = await loadReplyOpsConfig();
       expect(config).toMatchObject({
@@ -41,6 +43,11 @@ describe("ReplyOps mocked journeys", () => {
         databasePath: env.databasePath,
       });
       expect(config?.sources.sqlite.config.databasePath).toBe(env.databasePath);
+
+      const stdout = output.stdout.join("\n");
+      expect(stdout).toContain("Real email delivery stays disabled until n8n is configured.");
+      expect(stdout).toContain("docs/replyops-studio/n8n-send-webhook.md");
+      expect(stdout).toContain("Agents should run replyops doctor first");
     });
   });
 

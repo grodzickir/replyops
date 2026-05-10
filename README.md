@@ -10,6 +10,43 @@ ReplyOps Studio is a small public showcase of how to design an agent skill as a 
 
 The core idea: the agent should feel like an operator that understands the workflow, while the implementation remains deterministic, testable, and replaceable.
 
+## Agent-First Mechanisms
+
+ReplyOps is built to show how an AI agent can safely operate a real workflow without exposing implementation details to the user.
+
+- **Readable agent instructions:** [AGENTS.md](AGENTS.md) defines the runbook: what to do first, how to speak to the user, which actions require approval, and which internal commands map to user intents.
+- **Chat skill as product surface:** [`.agents/skills/replyops/SKILL.md`](.agents/skills/replyops/SKILL.md) teaches the agent to act like a sales operator, not a technical shell wrapper.
+- **Easy onboarding:** `replyops doctor` checks Node.js, npm, and project dependencies; `replyops init` prints safe next steps, including n8n setup guidance.
+- **Configurable operation:** local SQLite demo mode, Airtable-backed source mode, editable templates, stale follow-up thresholds, scenario fixtures, mock sends, and n8n real delivery.
+- **Decision gates:** installs, configuration changes, real sends, batch sends, and ambiguous confirmations all require explicit user approval.
+- **Red lines:** no secrets in git, no direct Outlook/Gmail sending in this milestone, no real send without recipients/subject/body approval, and no technical jargon in normal user-facing replies.
+
+If you are an AI agent, read [AGENTS.md](AGENTS.md) before doing anything in this repo and follow the runbook there. Start with `replyops doctor` as a preflight check; run `replyops init` only after the environment is ready and ReplyOps has not been initialized yet.
+
+## Installing The Agent Skill
+
+The project-local skill lives in [`.agents/skills/replyops/SKILL.md`](.agents/skills/replyops/SKILL.md). It is intentionally small: the detailed operating rules stay in [AGENTS.md](AGENTS.md), so every agent uses the same start order, approval gates, and communication style.
+
+For agents that support project-local skills, open this repository and ask the agent to use the `replyops` skill. The first agent action should be reading [AGENTS.md](AGENTS.md), then running `./bin/replyops doctor`.
+
+For agents that require globally installed skills, install the folder from this repo into the runtime's skill directory:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R .agents/skills/replyops ~/.agents/skills/replyops
+```
+
+Codex users can also install it into the Codex skills directory:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R .agents/skills/replyops ~/.codex/skills/replyops
+```
+
+After installation, run the agent from the ReplyOps repository root and say: `Use the replyops skill. Read AGENTS.md and check setup.` The agent should hide technical commands during normal operation, but internally it will start with `./bin/replyops doctor` and guide the user through missing dependencies, initialization, database setup, and n8n configuration.
+
+Do not copy `.env.local` or any real credentials into a skill directory. n8n setup stays local and is documented in [docs/replyops-studio/n8n-send-webhook.md](docs/replyops-studio/n8n-send-webhook.md).
+
 ## What The Demo Covers
 
 The showcase scenario models a real cold-outreach loop:
@@ -87,7 +124,7 @@ npm install
 ./bin/replyops templates list
 ```
 
-Local verification and demo sends use `--mock`. Real n8n delivery requires local environment variables that must not be committed.
+`init` prints the next safe setup steps, including the n8n delivery reminder. Local verification and demo sends use `--mock`. Real n8n delivery requires local environment variables that must not be committed; follow [the n8n send webhook contract](docs/replyops-studio/n8n-send-webhook.md) before sending real mail.
 
 ## Useful Commands
 
@@ -126,23 +163,37 @@ Dashboard work is intentionally deferred. This version focuses on proving the ch
 Run the full local gate:
 
 ```bash
-npm test
-npm run typecheck
+npm run verify
 ```
 
-Run the showcase journey only:
+Run only the public showcase scenario:
 
 ```bash
-npm test -- test/scenarios.test.ts
+npm run verify -- showcase
 ```
 
-Legacy phase gates are still available for maintainers:
+This calls the same verification script with the `showcase` target. It checks the reusable demo fixtures in `scenarios/replyops-showcase/` and runs the scenario journey test. It is the fastest way to confirm that the public demo story still works.
+
+The verification script also accepts named diagnostic targets when debugging a specific product area:
 
 ```bash
-scripts/verify_phase_3.sh
-scripts/verify_phase_4.sh
-scripts/verify_phase_5.sh
+npm run verify -- data-sync
+npm run verify -- review-send
+npm run verify -- settings-templates
+npm run verify -- release
 ```
+
+These targets are not user-facing workflows; they are checkpoints for maintainers who want to rerun one area without running the full gate.
+
+| Target | Product area | What it checks now |
+|--------|----------------|--------------------|
+| `showcase` | post-v1 quick task | Public scenario fixtures and `test/scenarios.test.ts`. |
+| `data-sync` | Local Data And Sync | SQLite setup, sample sync, Airtable adapter boundary, secret-safe source errors. |
+| `review-send` | Reply Review And Send | Reply review, drafts, stale leads, mock send, and local sent history. |
+| `settings-templates` | CLI Settings And Templates | Stale threshold updates, template updates, and template-backed draft output. |
+| `release` | GitHub Demo Polish | Setup preflight, chat-first skill/docs contracts, review/send and settings/templates gates, tests, and typecheck. |
+
+The old build history used numbered GSD phases, but those numbers are intentionally not exposed as verification targets. The current repo uses product-area names instead.
 
 All tests use temporary directories, temporary SQLite databases, seeded fixtures, and mocked provider behavior.
 
@@ -164,6 +215,24 @@ scripts/                   local verification gates
 src/                       TypeScript implementation
 test/                      vitest coverage and journey tests
 ```
+
+## Development Notes
+
+The daily development loop is:
+
+```bash
+npm test
+npm run typecheck
+npm run verify -- showcase
+```
+
+Before presenting or publishing the repo, run:
+
+```bash
+npm run verify
+```
+
+The `.planning/` directory is the AI/GSD build history: roadmap, phase plans, summaries, validation notes, and decisions. It is not needed to run ReplyOps, but it is intentionally kept as portfolio evidence of the planning and verification process.
 
 ## Constraints
 

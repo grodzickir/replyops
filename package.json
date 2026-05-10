@@ -11,7 +11,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "verify": "bash scripts/verify.sh"
   },
   "devDependencies": {
     "@types/node": "^20.12.12",
