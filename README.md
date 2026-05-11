@@ -62,6 +62,8 @@ Do not copy `.env.local` or any real credentials into a skill directory. n8n set
 
 ## What The Demo Covers
 
+To launch the local demo from chat, open this repository in your AI agent and send: `Use the replyops skill. Check setup and prepare the local demo. Then show me the latest replies.`
+
 The showcase scenario models a real cold-outreach loop:
 
 1. The user asks how many fresh leads are available.
@@ -114,47 +116,30 @@ ReplyOps can draft and record messages, but real sending stays behind explicit a
 
 ### Scenario Fixtures Instead Of Demo Scripts
 
-Scenarios are plain JSON files:
-
-```bash
-./bin/replyops scenario list
-./bin/replyops scenario seed replyops-showcase/00-fresh-leads
-./bin/replyops scenario simulate replyops-showcase/01-after-first-batch-replies
-./bin/replyops scenario simulate replyops-showcase/02-after-second-round
-```
-
-To add a new story, add another fixture under `scenarios/` and run it by name. No shell script is required for the product path.
+Scenarios are plain JSON files. The agent can use them internally to start the demo with fresh leads, simulate replies after the first batch, and continue into the second response round. To add a new story, add another fixture under `scenarios/`; no shell script is required for the product path.
 
 ## Quick Start
 
-```bash
-npm install
-./bin/replyops doctor
-./bin/replyops init --source sqlite --yes
-./bin/replyops db init
-./bin/replyops scenario seed replyops-showcase/00-fresh-leads
-./bin/replyops leads --fresh
-./bin/replyops templates list
-```
+Open this repository in an AI agent that can read project files and run local tools. Then send:
 
-`init` prints the next safe setup steps, including the n8n delivery reminder. Local verification and demo sends use `--mock`. Real n8n delivery requires local environment variables that must not be committed; follow [the n8n send webhook contract](docs/replyops-studio/n8n-send-webhook.md) before sending real mail.
+`Use the replyops skill. Check setup and prepare the local demo. Then show me the latest replies.`
 
-## Useful Commands
+The agent should read [AGENTS.md](AGENTS.md), check whether the local environment is ready, ask before installing missing dependencies, initialize local demo data, and summarize what needs attention. You should not need to type CLI commands during normal use.
 
-```bash
-./bin/replyops leads --fresh
-./bin/replyops templates list
-./bin/replyops templates show first-contact
-./bin/replyops templates update first-contact --subject "Subject" --body-file /tmp/body.txt
-./bin/replyops review --limit 10
-./bin/replyops stale --now 2026-05-20T12:00:00.000Z
-./bin/replyops send --lead <lead-id> --approve --subject "Subject" --body-file /tmp/body.txt --mock
-./bin/replyops send --reply <reply-id> --approve --subject "Subject" --body-file /tmp/body.txt --mock
-./bin/replyops send --stale <lead-id> --approve --subject "Subject" --body-file /tmp/body.txt --mock
-./bin/replyops sent --lead <lead-id>
-```
+No email is sent during the local demo. Real delivery requires n8n setup and explicit approval of recipients, subject, and body; follow [the n8n send webhook contract](docs/replyops-studio/n8n-send-webhook.md) before sending real mail.
 
-The skill uses these commands internally. They are documented for maintainers and reviewers.
+## Useful Chat Requests
+
+- "Check setup and prepare a local demo." (setup check, local initialization, demo data)
+- "Show me fresh leads and suggest who to contact first." (fresh lead review)
+- "Show me the latest replies and group them by priority." (reply sync and review)
+- "Prepare replies for everyone interested, but do not send yet." (draft preparation)
+- "Schedule all interested leads on Friday starting at 10:00, every 30 minutes." (meeting-slot batching)
+- "Who should get a reminder today?" (stale follow-up review)
+- "Show me what was already sent to this lead." (sent-history review)
+- "Enable real email delivery through n8n." (guided n8n setup)
+
+The skill maps these requests to internal actions and reports back in the user's language.
 
 ## Architecture
 

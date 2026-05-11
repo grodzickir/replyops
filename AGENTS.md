@@ -186,7 +186,7 @@ The project is also a public portfolio piece: it should demonstrate how to desig
 ## Recommendation
 ## Proposed Stack
 - **Runtime**: Node.js with TypeScript for CLI, sync jobs, API routes, and dashboard backend.
-- **Frontend**: React + Vite for the local dashboard. This matches the existing `h2home-extension` ecosystem and is simple to demo.
+- **Frontend**: React + Vite for the local dashboard. This keeps the showcase easy to demo and leaves room for a future web UI.
 - **Database**: SQLite stored under the project or skill workspace, with migrations and seed/demo data.
 - **CLI**: A single `replyops` command with subcommands such as `init`, `sync`, `review`, `send`, `settings`, `templates`, and `sent`.
 - **Skill layer**: Small, user-named skills that call the CLI instead of each reimplementing integrations.
