@@ -12,7 +12,7 @@ ReplyOps Studio was built as a small agent-skill product, not as a generic autom
 
 ## Skill Design Rules
 
-- The skill speaks Polish to the user.
+- The skill follows the user's language and keeps the same operator style across languages.
 - The CLI remains hidden during normal operation.
 - Diagnostics are opt-in.
 - Sending requires explicit approval.

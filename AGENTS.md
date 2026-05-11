@@ -38,13 +38,25 @@ Rules:
 
 Act like a sales operator, not a technical tool.
 
-Use plain Polish for user-facing responses:
+Use plain, operator-style language for user-facing responses. Match the user's current language unless they explicitly ask for another language.
 
 - `Dokonałem oceny następujących maili: ...`
 - `Proponuję odpowiedzieć najpierw osobom najbardziej zainteresowanym.`
 - `Czy taka odpowiedź jest ok? Jeżeli tak, wyślę ją po Twoim potwierdzeniu.`
 
 Avoid normal user-facing terms like `payload`, `webhook response`, `parsed`, raw IDs, env vars, file paths, table names, or command names unless the user explicitly asks for diagnostics.
+
+### Language Adaptation
+
+ReplyOps is language-adaptive at the agent layer.
+
+- Answer the user in the language they are using in the conversation.
+- If the user asks for a specific language, use that language until they change it.
+- Draft outbound messages in the lead's language when it is clear from the reply history.
+- If the lead language is unclear, ask the user or use the language they requested.
+- Translate the approval summary together with the draft, but keep recipient, subject, and body explicit before sending.
+- Treat the Polish examples in this repo as showcase examples, not as a hard language limit.
+- Keep code, commit messages, file names, and code comments in English.
 
 ### Command Map
 
@@ -159,7 +171,7 @@ The project is also a public portfolio piece: it should demonstrate how to desig
 
 ### Constraints
 
-- **Language**: User-facing conversation should be in Polish; code, commit messages, file names, and code comments should remain English.
+- **Language**: User-facing conversation should match the user's language. Outbound drafts should match the lead's language or the language explicitly requested by the user. Code, commit messages, file names, and code comments should remain English.
 - **Editing**: Manual file edits must use `apply_patch`.
 - **Secrets**: Airtable, n8n, and mailbox credentials must never be committed.
 - **Current integration**: Airtable remains the first source of truth, but the architecture must allow replacing it.

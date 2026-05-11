@@ -6,7 +6,7 @@
 
 **Chat-first cold-email operations for AI agents.**
 
-ReplyOps Studio is a small public showcase of how to design an agent skill as a product surface, not as a pile of scripts. The user talks to an AI agent in Polish, asks what needs attention, edits templates in natural language, approves final bodies, and only then sends messages. The CLI is the stable execution layer underneath the conversation.
+ReplyOps Studio is a small public showcase of how to design an agent skill as a product surface, not as a pile of scripts. The user talks to an AI agent in natural language, asks what needs attention, edits templates conversationally, approves final bodies, and only then sends messages. The CLI is the stable execution layer underneath the conversation.
 
 The core idea: the agent should feel like an operator that understands the workflow, while the implementation remains deterministic, testable, and replaceable.
 
@@ -17,6 +17,7 @@ ReplyOps is built to show how an AI agent can safely operate a real workflow wit
 - **Readable agent instructions:** [AGENTS.md](AGENTS.md) defines the runbook: what to do first, how to speak to the user, which actions require approval, and which internal commands map to user intents.
 - **Chat skill as product surface:** [`.agents/skills/replyops/SKILL.md`](.agents/skills/replyops/SKILL.md) teaches the agent to act like a sales operator, not a technical shell wrapper.
 - **AI-powered lead analysis:** the agent can summarize replies, group leads by intent, spot who needs a next step, and propose practical batches of follow-ups.
+- **Language-adaptive operation:** the showcase examples are Polish, but the agent should follow the user's language and draft outbound messages in the lead's language or the language explicitly requested by the user.
 - **Easy onboarding:** `replyops doctor` checks Node.js, npm, and project dependencies; `replyops init` prints safe next steps, including n8n setup guidance.
 - **Configurable operation:** local SQLite demo mode, Airtable-backed source mode, editable templates, stale follow-up thresholds, scenario fixtures, mock sends, and n8n real delivery.
 - **Decision gates:** installs, configuration changes, real sends, batch sends, and ambiguous confirmations all require explicit user approval.
@@ -26,7 +27,7 @@ If you are an AI agent, read [AGENTS.md](AGENTS.md) before doing anything in thi
 
 ## Example AI Requests
 
-ReplyOps is meant to be operated from chat. The user should ask for outcomes, not commands. The examples below are in Polish because the target operator workflow is Polish-language chat.
+ReplyOps is meant to be operated from chat. The user should ask for outcomes, not commands. The examples below are in Polish because the public showcase uses Polish conversations, but the agent contract is language-adaptive.
 
 - "Jakie są ostatnie odpowiedzi?"
 - "Przygotuj odpowiedź umawiającą wszystkie chętne osoby na spotkania, na piątek w odstępach 30 minut od 10:00."
@@ -83,7 +84,7 @@ The journey is covered by `test/scenarios.test.ts` and data fixtures in `scenari
 The skill at [`.agents/skills/replyops/SKILL.md`](.agents/skills/replyops/SKILL.md) defines how the agent should behave in conversation:
 
 - hide commands during normal operation,
-- answer in Polish,
+- answer in the user's language,
 - avoid provider and credential details,
 - show recipient, subject, and final body before real sends,
 - ask again before sending to more than two recipients,
@@ -158,7 +159,7 @@ The skill uses these commands internally. They are documented for maintainers an
 ## Architecture
 
 ```text
-AI chat in Polish
+Language-adaptive AI chat
   -> ReplyOps skill
     -> ./bin/replyops
       -> SQLite local state
@@ -203,7 +204,7 @@ These targets are not user-facing workflows; they are checkpoints for maintainer
 | `data-sync` | Local Data And Sync | SQLite setup, sample sync, Airtable adapter boundary, secret-safe source errors. |
 | `review-send` | Reply Review And Send | Reply review, drafts, stale leads, mock send, and local sent history. |
 | `settings-templates` | CLI Settings And Templates | Stale threshold updates, template updates, and template-backed draft output. |
-| `release` | GitHub Demo Polish | Setup preflight, chat-first skill/docs contracts, review/send and settings/templates gates, tests, and typecheck. |
+| `release` | GitHub Demo Release | Setup preflight, chat-first skill/docs contracts, review/send and settings/templates gates, tests, and typecheck. |
 
 The old build history used numbered GSD phases, but those numbers are intentionally not exposed as verification targets. The current repo uses product-area names instead.
 
@@ -248,7 +249,8 @@ The `.planning/` directory is the AI/GSD build history: roadmap, phase plans, su
 
 ## Constraints
 
-- User-facing conversation is in Polish.
+- User-facing conversation follows the user's language.
+- Outbound message drafts follow the lead's language or the language explicitly requested by the user.
 - Code, commits, file names, and code comments stay in English.
 - Secrets and local credentials never enter git.
 - Airtable is an adapter, not the product core.

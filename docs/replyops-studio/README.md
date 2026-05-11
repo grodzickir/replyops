@@ -103,7 +103,7 @@ Czy zaakceptować i wysłać?
 
 ## Maintainer Commands
 
-These commands are here for maintainers and reviewers. The skill should call them internally and summarize the result in Polish.
+These commands are here for maintainers and reviewers. The skill should call them internally and summarize the result in the user's language.
 
 ```bash
 ./bin/replyops doctor
