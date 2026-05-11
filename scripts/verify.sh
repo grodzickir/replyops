@@ -225,7 +225,7 @@ verify_settings_templates() {
 verify_release() {
   ./bin/replyops doctor
   npm test -- test/doctor.test.ts
-  rg -n "ReplyOps Studio|chat-first|Installing The Agent Skill|Use the replyops skill|npm run verify|npm run verify -- showcase" README.md
+  rg -n "ReplyOps Studio|chat-first|AI-powered lead analysis|Example AI Requests|Installing The Agent Skill|Use the replyops skill|npm run verify|npm run verify -- showcase" README.md
   rg -n "Source Of Truth|AGENTS.md|Conversation Contract|Safety Summary|Command Map" .agents/skills/replyops/SKILL.md
   rg -n "Agent Runbook|Start Order|Dependency Recovery|Command Map|Reply Review Flow|Decision Gates|Red Lines|n8n Setup Guidance|npm install|vague confirmation" AGENTS.md
   rg -n "Chat-First Demo Transcript|Architecture|SQLite|n8n|explicit approval|spotkania|potwierdzasz" docs/replyops-studio/README.md

@@ -16,12 +16,24 @@ ReplyOps is built to show how an AI agent can safely operate a real workflow wit
 
 - **Readable agent instructions:** [AGENTS.md](AGENTS.md) defines the runbook: what to do first, how to speak to the user, which actions require approval, and which internal commands map to user intents.
 - **Chat skill as product surface:** [`.agents/skills/replyops/SKILL.md`](.agents/skills/replyops/SKILL.md) teaches the agent to act like a sales operator, not a technical shell wrapper.
+- **AI-powered lead analysis:** the agent can summarize replies, group leads by intent, spot who needs a next step, and propose practical batches of follow-ups.
 - **Easy onboarding:** `replyops doctor` checks Node.js, npm, and project dependencies; `replyops init` prints safe next steps, including n8n setup guidance.
 - **Configurable operation:** local SQLite demo mode, Airtable-backed source mode, editable templates, stale follow-up thresholds, scenario fixtures, mock sends, and n8n real delivery.
 - **Decision gates:** installs, configuration changes, real sends, batch sends, and ambiguous confirmations all require explicit user approval.
 - **Red lines:** no secrets in git, no direct Outlook/Gmail sending in this milestone, no real send without recipients/subject/body approval, and no technical jargon in normal user-facing replies.
 
 If you are an AI agent, read [AGENTS.md](AGENTS.md) before doing anything in this repo and follow the runbook there. Start with `replyops doctor` as a preflight check; run `replyops init` only after the environment is ready and ReplyOps has not been initialized yet.
+
+## Example AI Requests
+
+ReplyOps is meant to be operated from chat. The user should ask for outcomes, not commands. The examples below are in Polish because the target operator workflow is Polish-language chat.
+
+- "Jakie są ostatnie odpowiedzi?"
+- "Przygotuj odpowiedź umawiającą wszystkie chętne osoby na spotkania, na piątek w odstępach 30 minut od 10:00."
+- "Pokaż osoby, które brzmią na zainteresowane, ale jeszcze nie dostały konkretnej propozycji kolejnego kroku."
+- "Sprawdź, komu warto dziś przypomnieć się po pierwszej wiadomości, i zaproponuj krótkie follow-upy."
+- "Podsumuj leady według priorytetu: najpierw osoby gotowe na rozmowę, potem niezdecydowane, potem odmowy. Zaproponuj co zrobić z każdą grupą."
+- "Zmień ton odpowiedzi na bardziej bezpośredni i mniej sprzedażowy, ale nie wysyłaj jeszcze."
 
 ## Installing The Agent Skill
 
