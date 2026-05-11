@@ -27,14 +27,14 @@ If you are an AI agent, read [AGENTS.md](AGENTS.md) before doing anything in thi
 
 ## Example AI Requests
 
-ReplyOps is meant to be operated from chat. The user should ask for outcomes, not commands. The examples below are in Polish because the public showcase uses Polish conversations, but the agent contract is language-adaptive.
+ReplyOps is meant to be operated from chat. The user should ask for outcomes, not commands. The examples below are in English, but the agent contract is language-adaptive.
 
-- "Jakie są ostatnie odpowiedzi?"
-- "Przygotuj odpowiedź umawiającą wszystkie chętne osoby na spotkania, na piątek w odstępach 30 minut od 10:00."
-- "Pokaż osoby, które brzmią na zainteresowane, ale jeszcze nie dostały konkretnej propozycji kolejnego kroku."
-- "Sprawdź, komu warto dziś przypomnieć się po pierwszej wiadomości, i zaproponuj krótkie follow-upy."
-- "Podsumuj leady według priorytetu: najpierw osoby gotowe na rozmowę, potem niezdecydowane, potem odmowy. Zaproponuj co zrobić z każdą grupą."
-- "Zmień ton odpowiedzi na bardziej bezpośredni i mniej sprzedażowy, ale nie wysyłaj jeszcze."
+- "What are the latest replies?"
+- "Prepare replies that schedule all interested people for meetings on Friday, every 30 minutes starting at 10:00."
+- "Show me the people who sound interested but have not received a concrete next-step proposal yet."
+- "Check who should get a reminder today after the first message, and suggest short follow-ups."
+- "Summarize leads by priority: people ready for a call first, then undecided replies, then rejections. Suggest what to do with each group."
+- "Make this reply more direct and less salesy, but do not send it yet."
 
 ## Installing The Agent Skill
 
