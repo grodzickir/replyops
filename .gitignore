@@ -8,6 +8,7 @@
 research/
 replyops-n8n-workflow.png
 *.gif
+!docs/replyops-studio/replyops-showcase.gif
 *.tape
 node_modules/
 dist/
